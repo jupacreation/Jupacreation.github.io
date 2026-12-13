@@ -1155,7 +1155,7 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
     }catch(e){m.textContent='No se pudo guardar: '+(e&&e.message||'error')}
   };
   var DEF_LEAD='Los pedidos personalizados se hacen por encargo; te confirmamos la fecha de entrega por WhatsApp.';
-  var SHARE='https://claude.ai/artifact/VCGVFXNU2TBRLM7c22bCVd';
+  var SHARE='https://jupacreation.github.io/';
   function eff(it){return (it.stock!=null&&it.stock<=0)?'Agotado':(it.status||'Disponible')}
   function shareItem(it){
     var t=(LANG==='en'?'Check this out from Jupa Creations: ':'Mira esto de Jupa Creations: ')+(it.name||'')+(it.code?' ['+it.code+']':'')+(priceLabel(it)?' ('+priceLabel(it).replace(/^Desde /,LANG==='en'?'From ':'Desde ')+')':'')+'\n'+SHARE;
