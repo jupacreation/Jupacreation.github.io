@@ -1125,14 +1125,15 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
     if(vac.until){var d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(td>vac.until)return false}
     return true;
   }
+  var curSite={};
   function applySite(o){
-    o=o||{};
+    o=o||{};curSite=o;
     vac=o.vac||{};
     var vb=document.getElementById('vacbar'),va=vacActive();
     vb.textContent=va?('🏖️ '+(vac.msg||'Por ahora no estamos tomando pedidos.')+(vac.until?' (hasta el '+vac.until+')':'')):'';vb.classList.toggle('hide',!va);
     if(document.activeElement!==document.getElementById('vc-msg'))document.getElementById('vc-msg').value=vac.msg||'';
     document.getElementById('vc-on').checked=!!vac.on;document.getElementById('vc-block').checked=!!vac.block;document.getElementById('vc-until').value=vac.until||'';
-    var sh=o.ship||{},shAmt=Number(sh.amt)||0,shT=(sh.on&&shAmt>0)?('Envío gratis en pedido de más de '+shAmt):'';
+    var sh=o.ship||{},shAmt=Number(sh.amt)||0,shT=(sh.on&&shAmt>0)?(LANG==='en'?('Free shipping on orders over $'+shAmt):('Envío gratis en pedido de más de '+shAmt)):'';
     var bn=document.getElementById('banner'),t=[shT,(o.banner||'').trim()].filter(Boolean).join(' · ');
     document.getElementById('sh-on').checked=!!sh.on;if(document.activeElement!==document.getElementById('sh-amt'))document.getElementById('sh-amt').value=shAmt||'';
     bn.textContent=t;bn.classList.toggle('hide',!t);
@@ -1426,6 +1427,7 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
     try{localStorage.setItem(LGK,LANG)}catch(e){}
     document.documentElement.lang=LANG;
     Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.classList.toggle('on',b.getAttribute('data-l')===LANG)});
+    try{applySite(curSite)}catch(e){}
     walkL(document.body);
     document.getElementById('heroWa').href=waLink('Hola, vi su página Jupa Creations y quiero más información.');
     document.getElementById('fab').href=waLink('Hola, vi su página Jupa Creations y tengo una pregunta.');
