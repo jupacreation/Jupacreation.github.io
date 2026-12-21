@@ -176,6 +176,8 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
 .ownbar{position:sticky;top:0;z-index:30;background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;font-size:.85rem}
 .ownbar button{background:#fff;color:#111;padding:7px 14px;font-size:.82rem;border-radius:999px}
 .ownbar.cli{background:#f59f00;color:#111}
+.ownbar .pnl-b{margin-left:auto}
+body.pnlhide #admin,body.pnlhide #adm0,body.pnlhide #adm5,body.pnlhide #adm2,body.pnlhide #adm3,body.pnlhide #adm4{display:none!important}
 .ownbar.cli button{background:#111;color:#fff}
 
 .lang{position:absolute;top:12px;left:12px;display:flex;border:1px solid #111;border-radius:999px;overflow:hidden}
@@ -218,7 +220,7 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
 </style>
 </head>
 <body>
-<div class="ownbar hide" id="ownbar"><span id="own-t">Modo dueño</span><button type="button" id="own-b">👁️ Ver como cliente</button></div>
+<div class="ownbar hide" id="ownbar"><span id="own-t">Modo dueño</span><button type="button" id="pnl-b" class="pnl-b">▲ Ocultar panel</button><button type="button" id="own-b">👁️ Ver como cliente</button></div>
 <div class="banner hide" id="vacbar" style="background:#111;color:#fff;font-weight:700"></div>
 <div class="banner hide" id="banner"></div>
 <header class="top">
@@ -584,7 +586,9 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
     saveBtn.textContent='Publicar artículo';
     document.getElementById('cancelEdit').style.display='none';
   }
+  function setPnl(h){document.body.classList.toggle('pnlhide',!!h);var b=document.getElementById('pnl-b');if(b)b.textContent=h?'▼ Mostrar panel':'▲ Ocultar panel';try{localStorage.setItem('jupa_pnlhide_v1',h?'1':'0')}catch(e){}}
   function startEdit(it){
+    setPnl(false);
     editId=it.id;editTs=it.ts||Date.now();
     photos=(Array.isArray(it.photos)?it.photos:[]).slice();drawPrev();
     document.getElementById('name').value=it.name||'';
@@ -1331,6 +1335,7 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
     }catch(e){m.textContent='No se pudo guardar: '+(e&&e.message||'error')}
   };
 
+  (function(){var h=false;try{h=localStorage.getItem('jupa_pnlhide_v1')==='1'}catch(e){}setPnl(h);document.getElementById('pnl-b').onclick=function(){setPnl(!document.body.classList.contains('pnlhide'))}})();
   /* ---------- ver la tienda como cliente (solo dueño) ---------- */
   var isOwner=false,asClient=false;
   function applyMode(){
