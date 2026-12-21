@@ -664,10 +664,10 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
   var moving=false;
   async function moveItem(id,dir){
     if(moving)return;
-    var all=items.slice().sort(mineCmp),i=all.findIndex(function(x){return x.id===id}),j=i+dir;
-    if(i<0||j<0||j>=all.length)return;
+    var all=items.slice().sort(mineCmp),i=all.findIndex(function(x){return x.id===id}),j=(dir==='top')?0:i+dir;
+    if(i<0||j<0||j>=all.length||i===j)return;
     moving=true;
-    var tmp=all[i];all[i]=all[j];all[j]=tmp;
+    if(dir==='top'){var mv=all.splice(i,1)[0];all.unshift(mv)}else{var tmp=all[i];all[i]=all[j];all[j]=tmp}
     try{
       for(var k=0;k<all.length;k++){if(all[k].pos!==k){await patchItem(all[k].id,{pos:k})}}
       toast('Orden guardado');
@@ -890,7 +890,8 @@ button.cta.sp{border:0;background:#fff;color:#111;border:2px solid #111;box-shad
         if(canMove){
           var bl=document.createElement('button');bl.type='button';bl.textContent='◀ Antes';bl.title='Mover antes';bl.onclick=function(e){e.stopPropagation();moveItem(it.id,-1)};
           var br=document.createElement('button');br.type='button';br.textContent='Después ▶';br.title='Mover después';br.onclick=function(e){e.stopPropagation();moveItem(it.id,1)};
-          ob.appendChild(bl);ob.appendChild(br);
+          var bf=document.createElement('button');bf.type='button';bf.textContent='⏫ Poner primero';bf.title='Mandar al primer lugar';bf.onclick=function(e){e.stopPropagation();moveItem(it.id,'top')};
+          ob.appendChild(bf);ob.appendChild(bl);ob.appendChild(br);
         }
         el.appendChild(ob);
       }
