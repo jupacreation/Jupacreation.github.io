@@ -879,13 +879,13 @@ body.pnlhide #admin,body.pnlhide #adm0,body.pnlhide #adm5,body.pnlhide #adm2,bod
       var th=el.querySelector('.thumbs');
       if(th)ps.forEach(function(s2,i){var im=document.createElement('img');im.src=s2;im.onclick=function(e){e.stopPropagation();show(i)};th.appendChild(im)});
       var dbt=document.createElement('button');dbt.type='button';dbt.className='dbtn';dbt.textContent='Descripción';
-      dbt.onclick=function(){openDesc(it)};var brow=document.createElement('div');brow.className='brow';brow.appendChild(dbt);el.appendChild(brow);
+      dbt.onclick=function(){openDesc(it)};var brow=document.createElement('div');brow.className='brow';
       if(st==='Agotado'){
         var wa=document.createElement('a');wa.className='wa';wa.target='_blank';wa.rel='noopener';
-        wa.href=waLink(msgFor(it));wa.textContent='💬 Preguntar';brow.appendChild(wa);
+        wa.href=waLink(msgFor(it));wa.textContent='💬 Preguntar';brow.appendChild(wa);el.appendChild(brow);
       }else{
         var ad=document.createElement('button');ad.className='add';ad.type='button';ad.textContent='🛒 Agregar';
-        ad.onclick=function(){openAdd(it)};brow.appendChild(ad);
+        ad.onclick=function(){openAdd(it)};
       }
       if(canEdit){
         var ar=document.createElement('div');ar.style.cssText='display:flex;gap:8px;margin:0 12px 12px';
