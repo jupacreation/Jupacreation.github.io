@@ -65,7 +65,7 @@ select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;bac
 .badge.ag{background:#6b7280}
 .item.sold .ph{filter:grayscale(.7);opacity:.75}
 .cat{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--mu)}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+#lb{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 #lb.on{display:flex}
 #lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
 #lb button{position:absolute;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;width:44px;height:44px;padding:0;font-size:1.3rem}
@@ -78,7 +78,7 @@ body.ownon #cartbar{top:58px}
 #cartbar svg{width:24px;height:24px;display:block}
 #cartbar .cn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e03131;color:#fff;font-size:.75rem;font-weight:800;line-height:20px;text-align:center;border:2px solid var(--bg);box-sizing:content-box}
 #cartbar.on{display:flex}
-.mod{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.mod{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .mod.on{display:flex}
 #addm{z-index:45}#cartm{z-index:46}
 .mod .box{background:var(--card);color:var(--tx);width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -197,6 +197,7 @@ body.pnlhide #admin,body.pnlhide #adm0,body.pnlhide #adm5,body.pnlhide #adm2,bod
 @media (max-width:600px){.dbtn{margin:0 10px 6px;width:calc(100% - 20px);padding:7px 4px;font-size:.78rem}}
 
 .item{cursor:pointer}
+@supports not (aspect-ratio:1/1){.item .ph{height:0;padding-bottom:100%}.dph{height:300px;max-height:none}.gi img{height:130px}}
 .dph{width:100%;aspect-ratio:1/1;max-height:48vh;background:var(--bg) center/contain no-repeat;border-radius:14px;border:1px solid var(--bd);margin:4px 0 0;cursor:zoom-in}
 .dth{display:flex;gap:6px;margin:8px 0 0;overflow-x:auto}
 .dth img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:2px solid var(--bd);cursor:pointer;flex:none}
